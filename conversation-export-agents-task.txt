@@ -1,0 +1,404 @@
+XUAT CUOC TRO CHUYEN - Xay dung Agents cho Marketing Ads Personal Workspace
+Ngay: 07/07/2026
+Model: Claude Sonnet 5 (Claude Code)
+Pham vi: tinh tu tin nhan giao nhiem vu tao Agent cho Claude, den hien tai
+
+================================================================================
+
+[NGUOI DUNG]
+
+Ban la mot senior Claude Code workspace architect. Toi da co san mot workspace
+voi 3 skills sau:
+- google-ads-copywriter
+- proposal-brief-summarizer
+- search-terms-negative-keyword
+
+Bay gio toi muon nang cap workspace nay bang cach xay dung them 2 agents, moi
+agent duoc thiet ke de su dung 2 skills ro rang.
+
+Yeu cau quan trong:
+- Khong xoa hoac ghi de mat noi dung 3 skills hien co.
+- Truoc tien hay kiem tra cau truc repo hien tai.
+- Neu cac skills da ton tai, hay giu lai va chi bo sung phan con thieu.
+- Tao them cau truc agents ro rang, co file mo ta tung agent.
+- Moi agent phai co 2 skills duoc gan cu the.
+- Cap nhat README de giai thich workspace moi.
+- Workspace chua can hosting.
+- Uu tien cau truc de nop bai, de demo, de hieu.
+
+Muc tieu workspace: khong gian ca nhan cho Performance Marketing/Google
+Ads/Proposal - viet mau quang cao Google Ads, phan tich search terms va loc tu
+khoa phu dinh, tom tat brief khach hang, xay dung proposal/strategic
+direction/media plan/script thuyet trinh, toi uu quy trinh lam viec voi khach
+hang.
+
+Cau truc de xuat:
+
+marketing-ads-personal-workspace/
+├── README.md
+├── agents/
+│   ├── google-ads-performance-agent/
+│   │   ├── AGENT.md
+│   │   ├── workflow.md
+│   │   └── examples/google_ads_performance_agent_example.md
+│   └── proposal-strategy-agent/
+│       ├── AGENT.md
+│       ├── workflow.md
+│       └── examples/proposal_strategy_agent_example.md
+└── skills/
+    ├── google-ads-copywriter/SKILL.md
+    ├── search-terms-negative-keyword/SKILL.md
+    ├── proposal-brief-summarizer/SKILL.md
+    └── media-plan-strategy-builder/  (SKILL MOI)
+        ├── SKILL.md
+        ├── templates/channel_strategy_template.md
+        ├── templates/phased_media_plan_template.md
+        ├── templates/kpi_mapping_template.md
+        └── examples/vnpt_esim_media_plan_example.md
+
+AGENT 1: google-ads-performance-agent
+- Vai tro: chuyen gia Google Ads Performance 5 nam kinh nghiem
+- Dung 2 skills: google-ads-copywriter + search-terms-negative-keyword
+- Input: san pham/dich vu, bo tu khoa, khu vuc, USP, khuyen mai, landing page,
+  file search terms neu co
+- Output: 15 headlines, 4 descriptions, sitelink/callout/snippet, bo tu khoa
+  phu dinh, nhan xet hieu suat search terms, action plan toi uu
+- Quy tac: kiem tra keyword lech intent, canh bao tach ad group, phan loai
+  negative theo confidence, khong phu dinh qua rong, neu thieu du lieu phai
+  neu assumption
+
+AGENT 2: proposal-strategy-agent
+- Vai tro: Strategic Planner/Proposal Specialist
+- Dung 2 skills: proposal-brief-summarizer + media-plan-strategy-builder (moi)
+- Input: brief khach hang, muc tieu kinh doanh, target audience, timeline,
+  budget, channel scope, KPI ky vong, proposal requirement
+- Output: Brief Overview, Key Points For Slides, Sum-up Outline, Strategic
+  Direction, Media Channel Strategy, Phased Media Plan, KPI Mapping,
+  Presentation Script, Risks & Questions
+- Quy tac: di tu boi canh -> muc tieu -> audience -> strategic approach ->
+  channel role -> KPI; ngan gon dung cho slide; neu brief thieu du lieu phai
+  neu assumption va cau hoi can lam ro; khong bia case study/so lieu
+
+SKILL MOI: media-plan-strategy-builder
+- Muc tieu: xay dung channel role mapping, funnel strategy, phase plan, KPI
+  mapping, budget allocation logic (theo ty trong %)
+- Quy tac: khong dua ngan sach cu the neu chua co, luon phan biet 4 vai tro
+  funnel (Awareness/Consideration/Conversion/Retention), khong gop SEO vao
+  Paid Media (SEO la long-term owned media pillar), luon co "Why this channel
+  matters", output ngan gon dung cho slide
+
+Neu Claude Code ho tro convention .claude/agents, hay tao them:
+.claude/agents/google-ads-performance-agent.md
+.claude/agents/proposal-strategy-agent.md
+(YAML frontmatter voi name + description)
+
+Sau khi hoan thanh, yeu cau: in cay thu muc moi, tom tat 2 agents, tom tat 4
+skills, chi ro agent nao dung skill nao, chi ro skill dung CLI, chi ro skill
+co files/folders ben canh SKILL.md, huong dan test nhanh workspace, thong bao
+file nao da giu lai/cap nhat.
+
+--------------------------------------------------------------------------------
+
+[CLAUDE]
+
+Kiem tra cau truc hien tai cua marketing-ads-personal-workspace/ va .claude/ -
+xac nhan 3 skill cu (google-ads-copywriter, search-terms-negative-keyword,
+proposal-brief-summarizer) da ton tai day du trong ca 2 noi, chua co agents/,
+chua co .claude/agents/, chua co skill media-plan-strategy-builder.
+
+Tao TaskCreate/TaskUpdate de theo doi 6 buoc: (1) tao skill
+media-plan-strategy-builder, (2) tao agent google-ads-performance-agent, (3)
+tao agent proposal-strategy-agent, (4) tao .claude/agents convention, (5) cap
+nhat README.md, (6) verify + bao cao.
+
+BUOC 1 - Tao skill media-plan-strategy-builder (khong dung/sua 3 skill cu):
+- skills/media-plan-strategy-builder/SKILL.md - day du muc tieu, khi nao
+  dung, input (nganh hang, san pham, muc tieu kinh doanh, audience, timeline,
+  budget, channel list, KPI, market challenge), output (Channel Role Mapping,
+  Funnel Strategy, Phase Plan, KPI Mapping, Budget Allocation Logic, Risks &
+  Optimization Notes), quy tac (khong dua budget cu the, phan biet 4 vai tro
+  funnel, khong gop SEO vao Paid Media, luon co "Why this channel matters")
+- templates/channel_strategy_template.md - bang Channel x Funnel Role x
+  Objective x Audience x Key Message x KPI x Why It Matters + goi y vai tro
+  pho bien theo kenh
+- templates/phased_media_plan_template.md - 3 phase (Create Demand/Smoke
+  Test, Launch & Scale, Optimize & Push), moi phase co Objective/Channel
+  Focus/Key Actions/KPI Focus/Optimization Notes
+- templates/kpi_mapping_template.md - Business Objective -> Media Objective
+  -> Funnel Stage -> KPI -> Supporting Metrics -> Measurement Notes
+- examples/vnpt_esim_media_plan_example.md - vi du day du cho case ra mat
+  thuong hieu mobile/eSIM digital-first (Channel Role Mapping, Phased Plan 3
+  giai doan, KPI Mapping, Budget Allocation theo %, Risks & Optimization)
+
+BUOC 2 - Tao agent google-ads-performance-agent:
+- agents/google-ads-performance-agent/AGENT.md - vai tro, muc tieu, khi nao
+  goi, input (7 muc), 2 skills su dung, output co the tao, quy tac hoat dong
+- agents/google-ads-performance-agent/workflow.md - 7 buoc: nhan brief ->
+  phan nhom intent -> viet quang cao -> kiem tra ky tu -> phan tich search
+  terms -> de xuat negative keywords -> tao action plan
+- agents/google-ads-performance-agent/examples/google_ads_performance_agent_example.md
+  - vi du day du nganh noi that (thiet ke thi cong phong ngu tai HCM/Dong
+  Nai/Tay Ninh): 15 headline, 4 description, extensions, negative keywords
+  mau, mini action plan 5 buoc
+
+BUOC 3 - Tao agent proposal-strategy-agent:
+- agents/proposal-strategy-agent/AGENT.md - vai tro, muc tieu, khi nao goi,
+  input (8 muc), 2 skills su dung, output co the tao, quy tac hoat dong
+- agents/proposal-strategy-agent/workflow.md - 8 buoc: doc/tom tat brief ->
+  xac dinh business challenge -> tom tat audience/growth mandate -> xay
+  strategic direction -> mapping channel role -> chia phase -> goi y KPI ->
+  viet slide outline & script
+- agents/proposal-strategy-agent/examples/proposal_strategy_agent_example.md
+  - vi du day du case VNPT digital mobile sub-brand launch (Brief Overview,
+  Sum-up Outline, Channel Strategy, Phased Plan, Presentation Script, Risks &
+  Questions)
+
+BUOC 4 - Dong bo .claude/:
+- Copy skill media-plan-strategy-builder moi vao .claude/skills/
+- Tao .claude/agents/google-ads-performance-agent.md va
+  .claude/agents/proposal-strategy-agent.md - YAML frontmatter (name +
+  description) + tom tat cach hoat dong, tro ve tai lieu day du trong
+  marketing-ads-personal-workspace/agents/
+
+BUOC 5 - Cap nhat README.md:
+Them muc: Danh sach 4 Skills, Danh sach 2 Agents moi, bang mapping Agent ->
+Skills, cach dung tung skill/agent (prompt mau), cach chay CLI negative
+keyword, muc "Dap ung yeu cau de bai" (xac nhan khong xoa/ghi de 3 skill cu),
+cach mo rong workspace bang skill/agent moi, cau truc song song trong .claude/.
+
+BUOC 6 - Verify:
+- Liet ke full tree cua marketing-ads-personal-workspace/ va .claude/ - xac
+  nhan 3 skill cu con nguyen 100%, da them day du skill thu 4 + agents/ +
+  .claude/agents/
+- Chay lai CLI negative_keyword_analyzer.py (mode=safe) de xac nhan script
+  van hoat dong sau nang cap - ket qua: "Da phan tich 20 search terms. De
+  xuat 10 tu khoa phu dinh (mode=safe, level=campaign). Tong chi phi lang
+  phi (confidence=High): 1885000."
+
+BAO CAO KET QUA (8 muc theo yeu cau):
+1. Cay thu muc moi - day du agents/ (2 agent) va skills/ (4 skill)
+2. Tom tat 2 agents - Google Ads Performance Agent (thuc thi/toi uu Google
+   Ads Search) va Proposal Strategy Agent (chien luoc/trinh bay voi khach
+   hang)
+3. Tom tat 4 skills - google-ads-copywriter, search-terms-negative-keyword,
+   proposal-brief-summarizer, media-plan-strategy-builder (moi)
+4. Mapping: Google Ads Performance Agent = google-ads-copywriter +
+   search-terms-negative-keyword; Proposal Strategy Agent =
+   proposal-brief-summarizer + media-plan-strategy-builder
+5. Skill dung CLI: search-terms-negative-keyword
+6. Skill co files/folders ben canh SKILL.md: ca 4 skill
+7. Huong dan test nhanh: lenh CLI mau + goi thu 2 agent bang prompt mau
+8. Da giu lai / da cap nhat: giu nguyen 100% 3 SKILL.md goc va toan bo
+   templates/examples/scripts/data/output cua 3 skill cu - khong sua dong
+   nao; them moi skill media-plan-strategy-builder, toan bo folder agents/,
+   folder .claude/agents/; cap nhat README.md va dong bo .claude/skills/.
+
+--------------------------------------------------------------------------------
+
+[NGUOI DUNG]
+
+toi se test lai sau, gio toi muon day file va folder code len 1 repo cua
+Github, co folder .claude va trong file claude nay co chua /skills va agents
+ban moi thao tac
+
+hay xuat file ve may tinh giup toi, toi se tu day len github
+
+--------------------------------------------------------------------------------
+
+[CLAUDE]
+
+Kiem tra git/gh CLI - khong duoc cai tren may. Hoi nguoi dung chon cach day
+len GitHub (cai Git, upload thu cong qua web, hay dung GitHub CLI) - nguoi
+dung chon "Upload thu cong qua web GitHub".
+
+Thuc hien:
+1. Copy noi dung tu marketing-ads-personal-workspace/skills/ va
+   marketing-ads-personal-workspace/agents/ vao dung chuan .claude/skills/ va
+   .claude/agents/ tai C:\Users\ADMIN\Claude.code\.claude\
+2. Tao folder xuat rieng tai Desktop de tien upload:
+   C:\Users\ADMIN\Desktop\Claude_BTVN\.claude\ (chi chua skills/ va agents/,
+   KHONG copy settings.local.json vi day la cau hinh cuc bo tren may, khong
+   nen day len GitHub cong khai)
+3. Nen thanh file zip: C:\Users\ADMIN\Desktop\Claude_BTVN.zip
+4. Huong dan cac buoc upload thu cong len repo Claude_BTVN (tai khoan
+   nlchistc-cmyk): tao repo neu chua co, mo Explorer toi folder, keo tha
+   folder skills vao vung upload GitHub, doi ten thanh .claude neu muon giu
+   dung path, commit.
+
+--------------------------------------------------------------------------------
+
+[NGUOI DUNG]
+
+tai sao toi keo tha tren github lai khong ghi nhan ca folder vay
+
+--------------------------------------------------------------------------------
+
+[CLAUDE]
+
+Hoi lai nguoi dung dang keo tha cai gi va dung trinh duyet nao (zip, dung
+folder + Chrome/Edge, hay Firefox). Nguoi dung xac nhan: "Keo folder .claude,
+dung Chrome/Edge" - dung folder, dung trinh duyet, van khong nhan.
+
+Giai thich nguyen nhan: GitHub web uploader tu dong bo qua cac file/folder co
+ten bat dau bang dau cham (".") khi keo tha nguyen thu muc - day la han che
+duoc nhieu nguoi report. Folder ".claude" bat dau bang dau cham nen bi loc bo
+toan bo noi dung ben trong, du dung Chrome/Edge.
+
+Huong dan khac phuc (tao "khung" folder co dau cham truoc, roi upload noi
+dung khong co dau cham vao ben trong):
+1. Tao truoc duong dan .claude/skills/.gitkeep va .claude/agents/.gitkeep
+   bang "Create new file" (go thang path co dau / va dau . vao o ten file)
+2. Vao ben trong .claude/skills/ tren GitHub -> "Add file" -> "Upload files"
+   -> keo 4 folder skill (khong co dau cham o dau ten) vao -> Commit
+3. Vao ben trong .claude/agents/ -> "Add file" -> "Upload files" -> keo 2
+   file .md agent vao -> Commit
+4. Co the xoa file .gitkeep sau khi upload xong (khong bat buoc)
+
+--------------------------------------------------------------------------------
+
+[NGUOI DUNG]
+
+gio ban se la chuyen vien google ads 5 nam kinh nghiem, day la sheet chua
+nghien cuu khach hang muc tieu, hay dung cho toi bo tu khoa de quang cao
+google va uoc tinh chi so cpc, volume tim kiem tu khoa nay tren google ads
+
+--------------------------------------------------------------------------------
+
+[CLAUDE]
+
+Chua co sheet/file dinh kem. Hoi nguoi dung cung cap file (duong dan hoac
+paste noi dung), luu y ro rang khong co quyen truy cap Google Ads Keyword
+Planner/API that - so lieu se la uoc tinh tham khao, khong thay the du lieu
+that.
+
+--------------------------------------------------------------------------------
+
+[NGUOI DUNG]
+
+https://docs.google.com/spreadsheets/d/1b2TROeza81p7KDgMTFJb0RpaRPj3YuvxHplX8mx8OdA/edit?gid=867614299#gid=867614299
+
+--------------------------------------------------------------------------------
+
+[CLAUDE]
+
+Thu WebFetch link Google Sheet (ca dang export CSV) - that bai vi sheet o che
+do rieng tu/yeu cau dang nhap (HTTP 400). Bao nguoi dung khong truy cap duoc,
+de xuat 3 cach: doi che do chia se cong khai, tai ve may roi gui duong dan
+file, hoac paste noi dung truc tiep.
+
+--------------------------------------------------------------------------------
+
+[NGUOI DUNG]
+
+"C:\Users\ADMIN\Downloads\[Noi bo] SEONGON - DT&C I Bao gia chien dich quang
+cao _ Quan tri _ 5.7.xlsx"
+
+--------------------------------------------------------------------------------
+
+[CLAUDE]
+
+Read tool khong doc duoc file .xlsx nhi phan truc tiep. Cai openpyxl qua
+python -m pip install openpyxl (thanh cong). Viet script liet ke sheet names:
+MASTER SHEET, Ve SEONGON, Bao gia tong, Ke hoach quang cao tong quan, Du kien
+chi so chi tiet, Nghien cuu khach hang muc tieu, Performance Max | Doi tuong
+nhac, Search | Bo tu khoa, Review WebPageChannel, Demo hinh thuc quang cao,
+Bieu phi dich vu, Quy Trinh & SOW, Bao cao demo.
+
+Dump noi dung 4 sheet lien quan (Nghien cuu khach hang muc tieu, Search | Bo
+tu khoa, Du kien chi so chi tiet, Ke hoach quang cao tong quan) ra file text
+va doc lai.
+
+PHAT HIEN QUAN TRONG: Sheet "Search | Bo tu khoa" dang chua tu khoa cua MOT
+NGANH HOAN TOAN KHAC ("may thoi khi" / "may nen khi" - air blower/compressor)
+- khong lien quan gi den "Nghien cuu khach hang muc tieu" (dich vu thu
+nghiem/hop quy SAR, RF, EMC-Safety-Reliability cho thiet bi dien tu - vien
+thong). Day ro la du lieu mau/leftover tu mot proposal khach hang khac con
+sot lai trong file template noi bo SEONGON. Da bao ro cho nguoi dung va bo
+qua sheet do, xay bo tu khoa moi hoan toan dua tren dung 3 nhom chan dung
+khach hang.
+
+Boi canh rut ra: dich vu B2B thu nghiem hop quy thiet bi dien tu - vien thong,
+3 nhom:
+- Nhom A: Thu nghiem SAR (QCVN 134:2024/BTTTT) - dien thoai, laptop, tablet,
+  thiet bi vo tuyen cam tay - QA/QC, R&D, Regulatory Affairs
+- Nhom B: Thu nghiem RF - WiFi, Bluetooth, IoT, router, camera, 4G/5G -
+  Ky su RF, QA/QC, Import-Export Manager
+- Nhom C: EMC, Safety, Reliability, chung nhan - dien gia dung, chieu sang,
+  linh kien, thiet bi cong nghiep - QA/QC, Compliance, Procurement, Owner/CEO
+
+Canh bao ro: volume/CPC la UOC TINH tham khao (nganh B2B ky thuat ngach,
+Keyword Planner thuc te thuong tra ve rat thap hoac "not enough data"),
+khong phai so lieu keo truc tiep tu Keyword Planner - can verify lai.
+
+Bo tu khoa 3 nhom (moi nhom ~11-12 tu khoa, kem Match Type, Est. Volume/thang,
+Est. CPC VND, Intent):
+
+NHOM A - SAR Testing: thu nghiem sar, do sar dien thoai, dich vu thu nghiem
+sar, qcvn 134, qcvn 134:2024/btttt, sar testing vietnam, don vi thu nghiem
+sar duoc chi dinh, hop quy dien thoai di dong, chung nhan hop quy thiet bi vo
+tuyen, test sar thiet bi cam tay, chi phi thu nghiem sar, quy trinh do sar.
+
+NHOM B - RF Testing: thu nghiem rf, thu nghiem tan so vo tuyen, hop quy wifi,
+hop quy bluetooth, qcvn 117, qcvn 54, thu nghiem thiet bi iot, test rf module
+4g 5g, chung nhan fcc ce thiet bi khong day, dich vu hop quy thiet bi vien
+thong, kiem dinh router camera smart home, chi phi thu nghiem rf.
+
+NHOM C - EMC/Safety/Reliability: thu nghiem emc, emc testing, thu nghiem an
+toan dien, safety testing thiet bi dien, kiem dinh do ben thiet bi dien tu,
+chung nhan hop quy do gia dung, thu nghiem chieu sang led, trung tam thu
+nghiem emc uy tin, dich vu kiem dinh thiet bi cong nghiep, chi phi thu
+nghiem emc, quy trinh chung nhan xuat khau thiet bi dien tu.
+
+Goi y tu khoa phu dinh: Tuyen dung/viec lam, Hoc tap/dao tao, Mien
+phi/tai lieu, Search intent thap (la gi).
+
+Tong quan: ~750-800 luot tim kiem/thang ca 3 nhom, CPC trung binh uoc tinh
+15.000-30.000 VND/click.
+
+--------------------------------------------------------------------------------
+
+[NGUOI DUNG]
+
+hay xuat ra file excel va luu ve may cho toi de toi nghien cuu them nhe
+
+--------------------------------------------------------------------------------
+
+[CLAUDE]
+
+Viet script Python (openpyxl) tao file Excel 5 sheet: Tong quan, Nhom A - SAR
+Testing, Nhom B - RF Testing, Nhom C - EMC Safety, Tu khoa phu dinh de xuat -
+co dinh dang (header mau xanh #1D9BF0, font trang bold, border, wrap text,
+freeze panes, do rong cot da can chinh).
+
+Lan chay dau tien bo dau tieng Viet de tranh loi encoding console (khong can
+thiet vi loi chi lien quan print() ra console cp1252, khong lien quan viec
+ghi file xlsx qua UTF-8). Phat hien va sua lai: viet lai script voi day du
+dau tieng Viet, chay lai, luu tai:
+
+C:\Users\ADMIN\Desktop\Bo_tu_khoa_Google_Ads_SAR_RF_EMC.xlsx
+
+Verify lai file: doc lai sheet names va vai o de xac nhan dau tieng Viet hien
+thi dung ("thử nghiệm sar", "NHÓM A — SAR TESTING (QCVN 134:2024/BTTTT)").
+
+Bao cao cho nguoi dung: file da luu tai Desktop, cau truc 5 sheet, nhac lai
+luu y ve so lieu uoc tinh can verify voi Keyword Planner that.
+
+--------------------------------------------------------------------------------
+
+[NGUOI DUNG]
+
+hay xuat cuoc tro chuyen nay ke luc toi giao nhiem vu tao agent cho ban, yeu
+cau file duoi dang txt
+
+--------------------------------------------------------------------------------
+
+[CLAUDE]
+
+Xuat file lich su cuoc tro chuyen dang .txt (file nay), tinh tu tin nhan giao
+nhiem vu "Ban la mot senior Claude Code workspace architect..." (tao 2
+agents cho workspace) tro di, luu tai:
+
+C:\Users\ADMIN\conversation-export-agents-task.txt
+
+================================================================================
+File duoc xuat tu dong boi Claude Code — 07/07/2026
